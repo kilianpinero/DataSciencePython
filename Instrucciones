@@ -1,6 +1,8 @@
 Los ficheros de datos deben de estar en formato excel:
 
-Debe de haber 3 ficheros:
+Debe de haber 3 ficheros en la carptea "excels_datos":
 1 - POBLACION_DIANA --> totales.xlsx
 2 - TNP'S --> tnps.xlsx
 3 - DERIVADOS --> derivados.xls
+
+Debe existir el archivo "Registro_diario.xlsm" al mismo nivel que "main.exe"
