@@ -54,12 +54,12 @@ def main():
         print(e)
         sys.exit(1)
 
-    try:
-        derivados = cargar_archivo('excels_datos/derivados.csv', sep=';', encoding='latin-1', engine='python', on_bad_lines='warn')
-        print(f"✅ Dataset DERIVADOS cargado: {len(derivados)} filas")
-    except Exception as e:
-        print(e)
-        sys.exit(1)
+    # try:
+    #     derivados = cargar_archivo('excels_datos/derivados.csv', sep=';', encoding='latin-1', engine='python', on_bad_lines='warn')
+    #     print(f"✅ Dataset DERIVADOS cargado: {len(derivados)} filas")
+    # except Exception as e:
+    #     print(e)
+    #     sys.exit(1)
 
     print("✅ --------- Todos los datasets cargados correctamente... ---------")
 
@@ -210,104 +210,104 @@ def main():
     # print(tra_filtered_tnp.shape)
 
     # =======================  DUPLICADOS SÓLO EN TOTALES
-    totales_duplicados = totales[
-        totales.duplicated(subset=[C_NHC, C_SERVICIO], keep=False)
-    ].sort_values([C_NHC, C_SERVICIO])
-    totales_duplicados_list = totales_duplicados[[C_NHC, C_SERVICIO, C_DESC_PROC]]
-    totales_duplicados_list.to_excel(f'excels_datos/duplicados_{date.today()}.xlsx', index=False)
-    # print(len(totales_duplicados_list))
-    # print(totales_duplicados_list.shape)
-    # print(totales_duplicados_list)
-
-    print(f"✅ Excel de duplicados de POBLACIÓN DIANA -> creado.")
+    # totales_duplicados = totales[
+    #     totales.duplicated(subset=[C_NHC, C_SERVICIO], keep=False)
+    # ].sort_values([C_NHC, C_SERVICIO])
+    # totales_duplicados_list = totales_duplicados[[C_NHC, C_SERVICIO, C_DESC_PROC]]
+    # totales_duplicados_list.to_excel(f'excels_datos/duplicados_{date.today()}.xlsx', index=False)
+    # # print(len(totales_duplicados_list))
+    # # print(totales_duplicados_list.shape)
+    # # print(totales_duplicados_list)
+    #
+    # print(f"✅ Excel de duplicados de POBLACIÓN DIANA -> creado.")
 
     # -------------------------------------------------------------------- DERIVADOS ----------------------------------------------------------------------------------
-    derivados_filtrado = derivados.loc[(derivados[C_MOTIVO_RECHAZO_DERIV].isna())
-                                       & (derivados[C_APLAZADO_DERIV] == 'NO')]
-
-    oft_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'OFT']
-    tra_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'TRA']
-    uro_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'URO']
-    gin_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'GIN']
-    cmf_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'CMF']
-    cgd_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'CGD']
-    orl_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'ORL']
-    acv_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'ACV']
-    der_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'DER']
-    cpl_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'CPL']
+    # derivados_filtrado = derivados.loc[(derivados[C_MOTIVO_RECHAZO_DERIV].isna())
+    #                                    & (derivados[C_APLAZADO_DERIV] == 'NO')]
+    #
+    # oft_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'OFT']
+    # tra_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'TRA']
+    # uro_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'URO']
+    # gin_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'GIN']
+    # cmf_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'CMF']
+    # cgd_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'CGD']
+    # orl_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'ORL']
+    # acv_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'ACV']
+    # der_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'DER']
+    # cpl_filtered_deriv = derivados_filtrado.loc[derivados_filtrado[C_SERVICIO_DERIV] == 'CPL']
 
     # DERIVADOS - Cálculo 1 - 180 días
 
-    oft_dias_180_deriv = (oft_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    tra_dias_180_deriv = (tra_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    uro_dias_180_deriv = (uro_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    gin_dias_180_deriv = (gin_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    cmf_dias_180_deriv = (cmf_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    cgd_dias_180_deriv = (cgd_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    orl_dias_180_deriv = (orl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    acv_dias_180_deriv = (acv_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    der_dias_180_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
-    cpl_dias_180_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # oft_dias_180_deriv = (oft_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # tra_dias_180_deriv = (tra_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # uro_dias_180_deriv = (uro_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # gin_dias_180_deriv = (gin_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # cmf_dias_180_deriv = (cmf_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # cgd_dias_180_deriv = (cgd_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # orl_dias_180_deriv = (orl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # acv_dias_180_deriv = (acv_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # der_dias_180_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
+    # cpl_dias_180_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
 
-    print(f"✅ Cálculo DERIVADOS 180 días -> realizado.")
+    # print(f"✅ Cálculo DERIVADOS 180 días -> realizado.")
 
     # DERIVADOS - Cálculo 2 - 365 días
 
-    oft_dias_365_deriv = (oft_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    tra_dias_365_deriv = (tra_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    uro_dias_365_deriv = (uro_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    gin_dias_365_deriv = (gin_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    cmf_dias_365_deriv = (cmf_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    cgd_dias_365_deriv = (cgd_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    orl_dias_365_deriv = (orl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    acv_dias_365_deriv = (acv_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    der_dias_365_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
-    cpl_dias_365_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # oft_dias_365_deriv = (oft_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # tra_dias_365_deriv = (tra_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # uro_dias_365_deriv = (uro_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # gin_dias_365_deriv = (gin_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # cmf_dias_365_deriv = (cmf_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # cgd_dias_365_deriv = (cgd_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # orl_dias_365_deriv = (orl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # acv_dias_365_deriv = (acv_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # der_dias_365_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
+    # cpl_dias_365_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
 
-    print(f"✅ Cálculo DERIVADOS 365 días -> realizado.")
+    # print(f"✅ Cálculo DERIVADOS 365 días -> realizado.")
 
     # DERIVADOS - Cálculo 3 - 365 días Mes siguiente
 
-    oft_dias_365_siguiente_deriv = (oft_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    tra_dias_365_siguiente_deriv = (tra_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    uro_dias_365_siguiente_deriv = (uro_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    gin_dias_365_siguiente_deriv = (gin_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    cmf_dias_365_siguiente_deriv = (cmf_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    cgd_dias_365_siguiente_deriv = (cgd_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    orl_dias_365_siguiente_deriv = (orl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    acv_dias_365_siguiente_deriv = (acv_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    der_dias_365_siguiente_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
-    cpl_dias_365_siguiente_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # oft_dias_365_siguiente_deriv = (oft_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # tra_dias_365_siguiente_deriv = (tra_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # uro_dias_365_siguiente_deriv = (uro_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # gin_dias_365_siguiente_deriv = (gin_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # cmf_dias_365_siguiente_deriv = (cmf_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # cgd_dias_365_siguiente_deriv = (cgd_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # orl_dias_365_siguiente_deriv = (orl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # acv_dias_365_siguiente_deriv = (acv_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # der_dias_365_siguiente_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
+    # cpl_dias_365_siguiente_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
 
-    print(f"✅ Cálculo DERIVADOS 365 días Mes siguiente -> realizado.")
+    # print(f"✅ Cálculo DERIVADOS 365 días Mes siguiente -> realizado.")
 
     # DERIVADOS -TNP's
 
-    derivados_copy = derivados.copy()
-    derivados_copy[C_FECHA_FIN_APLAZ_DERIV] = pd.to_datetime(derivados_copy[C_FECHA_FIN_APLAZ_DERIV],
-                                                             format='%d/%m/%Y',
-                                                             errors='coerce',
-                                                             dayfirst=True)
-
-    derivados_filtrado_tnps = derivados_copy.loc[(derivados_copy[C_MOTIVO_RECHAZO_DERIV].isna())
-                                                 & (derivados_copy[C_APLAZADO_DERIV] == 'SI - MOTIVOS MÉDICOS')
-                                                 & (derivados_copy[C_FECHA_FIN_APLAZ_DERIV].notna())
-                                                 & (derivados_copy[C_FECHA_FIN_APLAZ_DERIV].dt.month == this_month)
-                                                 & (derivados_copy[C_FECHA_FIN_APLAZ_DERIV].dt.year == this_year)
-                                                 ]
-
-    oft_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'OFT').sum()
-    tra_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'TRA').sum()
-    uro_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'URO').sum()
-    gin_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'GIN').sum()
-    cmf_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'CMF').sum()
-    cgd_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'CGD').sum()
-    orl_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'ORL').sum()
-    acv_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'ACV').sum()
-    der_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'DER').sum()
-    cpl_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'DER').sum()
-
-    print(f"✅ Cálculo DERIVADOS TNP's -> realizado.")
+    # derivados_copy = derivados.copy()
+    # derivados_copy[C_FECHA_FIN_APLAZ_DERIV] = pd.to_datetime(derivados_copy[C_FECHA_FIN_APLAZ_DERIV],
+    #                                                          format='%d/%m/%Y',
+    #                                                          errors='coerce',
+    #                                                          dayfirst=True)
+    #
+    # derivados_filtrado_tnps = derivados_copy.loc[(derivados_copy[C_MOTIVO_RECHAZO_DERIV].isna())
+    #                                              & (derivados_copy[C_APLAZADO_DERIV] == 'SI - MOTIVOS MÉDICOS')
+    #                                              & (derivados_copy[C_FECHA_FIN_APLAZ_DERIV].notna())
+    #                                              & (derivados_copy[C_FECHA_FIN_APLAZ_DERIV].dt.month == this_month)
+    #                                              & (derivados_copy[C_FECHA_FIN_APLAZ_DERIV].dt.year == this_year)
+    #                                              ]
+    #
+    # oft_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'OFT').sum()
+    # tra_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'TRA').sum()
+    # uro_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'URO').sum()
+    # gin_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'GIN').sum()
+    # cmf_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'CMF').sum()
+    # cgd_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'CGD').sum()
+    # orl_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'ORL').sum()
+    # acv_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'ACV').sum()
+    # der_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'DER').sum()
+    # cpl_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'DER').sum()
+    #
+    # print(f"✅ Cálculo DERIVADOS TNP's -> realizado.")
 
     # -------------------------------------------------------------------- EDIT_REGISTRO_DIARIO ----------------------------------------------------------------------------------
     # Diccionario meses español capitalizados
@@ -389,52 +389,52 @@ def main():
     nueva_hoja['G13'].value = uro_dias_365_siguiente
 
     #           DERIVADOS 180 DÍAS
-    nueva_hoja['B20'].value = acv_dias_180_deriv
-    nueva_hoja['B21'].value = cgd_dias_180_deriv
-    nueva_hoja['B22'].value = cmf_dias_180_deriv
-    nueva_hoja['B23'].value = der_dias_180_deriv
-    nueva_hoja['B24'].value = gin_dias_180_deriv
-    nueva_hoja['B25'].value = oft_dias_180_deriv
-    nueva_hoja['B26'].value = orl_dias_180_deriv
-    nueva_hoja['B27'].value = tra_dias_180_deriv
-    nueva_hoja['B28'].value = uro_dias_180_deriv
-    nueva_hoja['B29'].value = cpl_dias_180_deriv
-
-    #           DERIVADOS 365 DÍAS
-    nueva_hoja['C20'].value = acv_dias_365_deriv
-    nueva_hoja['C21'].value = cgd_dias_365_deriv
-    nueva_hoja['C22'].value = cmf_dias_365_deriv
-    nueva_hoja['C23'].value = der_dias_365_deriv
-    nueva_hoja['C24'].value = gin_dias_365_deriv
-    nueva_hoja['C25'].value = oft_dias_365_deriv
-    nueva_hoja['C26'].value = orl_dias_365_deriv
-    nueva_hoja['C27'].value = tra_dias_365_deriv
-    nueva_hoja['C28'].value = uro_dias_365_deriv
-    nueva_hoja['C29'].value = cpl_dias_365_deriv
-
-    #           DERIVADOS TNP's
-    nueva_hoja['D20'].value = acv_filtered_tnp_deriv
-    nueva_hoja['D21'].value = cgd_filtered_tnp_deriv
-    nueva_hoja['D22'].value = cmf_filtered_tnp_deriv
-    nueva_hoja['D23'].value = der_filtered_tnp_deriv
-    nueva_hoja['D24'].value = gin_filtered_tnp_deriv
-    nueva_hoja['D25'].value = oft_filtered_tnp_deriv
-    nueva_hoja['D26'].value = orl_filtered_tnp_deriv
-    nueva_hoja['D27'].value = tra_filtered_tnp_deriv
-    nueva_hoja['D28'].value = uro_filtered_tnp_deriv
-    nueva_hoja['D29'].value = cpl_filtered_tnp_deriv
-
-    #           DERIVADOS 365 DÍAS
-    nueva_hoja['G20'].value = acv_dias_365_siguiente_deriv
-    nueva_hoja['G21'].value = cgd_dias_365_siguiente_deriv
-    nueva_hoja['G22'].value = cmf_dias_365_siguiente_deriv
-    nueva_hoja['G23'].value = der_dias_365_siguiente_deriv
-    nueva_hoja['G24'].value = gin_dias_365_siguiente_deriv
-    nueva_hoja['G25'].value = oft_dias_365_siguiente_deriv
-    nueva_hoja['G26'].value = orl_dias_365_siguiente_deriv
-    nueva_hoja['G27'].value = tra_dias_365_siguiente_deriv
-    nueva_hoja['G28'].value = uro_dias_365_siguiente_deriv
-    nueva_hoja['G29'].value = cpl_dias_365_siguiente_deriv
+    # nueva_hoja['B20'].value = acv_dias_180_deriv
+    # nueva_hoja['B21'].value = cgd_dias_180_deriv
+    # nueva_hoja['B22'].value = cmf_dias_180_deriv
+    # nueva_hoja['B23'].value = der_dias_180_deriv
+    # nueva_hoja['B24'].value = gin_dias_180_deriv
+    # nueva_hoja['B25'].value = oft_dias_180_deriv
+    # nueva_hoja['B26'].value = orl_dias_180_deriv
+    # nueva_hoja['B27'].value = tra_dias_180_deriv
+    # nueva_hoja['B28'].value = uro_dias_180_deriv
+    # nueva_hoja['B29'].value = cpl_dias_180_deriv
+    #
+    # #           DERIVADOS 365 DÍAS
+    # nueva_hoja['C20'].value = acv_dias_365_deriv
+    # nueva_hoja['C21'].value = cgd_dias_365_deriv
+    # nueva_hoja['C22'].value = cmf_dias_365_deriv
+    # nueva_hoja['C23'].value = der_dias_365_deriv
+    # nueva_hoja['C24'].value = gin_dias_365_deriv
+    # nueva_hoja['C25'].value = oft_dias_365_deriv
+    # nueva_hoja['C26'].value = orl_dias_365_deriv
+    # nueva_hoja['C27'].value = tra_dias_365_deriv
+    # nueva_hoja['C28'].value = uro_dias_365_deriv
+    # nueva_hoja['C29'].value = cpl_dias_365_deriv
+    #
+    # #           DERIVADOS TNP's
+    # nueva_hoja['D20'].value = acv_filtered_tnp_deriv
+    # nueva_hoja['D21'].value = cgd_filtered_tnp_deriv
+    # nueva_hoja['D22'].value = cmf_filtered_tnp_deriv
+    # nueva_hoja['D23'].value = der_filtered_tnp_deriv
+    # nueva_hoja['D24'].value = gin_filtered_tnp_deriv
+    # nueva_hoja['D25'].value = oft_filtered_tnp_deriv
+    # nueva_hoja['D26'].value = orl_filtered_tnp_deriv
+    # nueva_hoja['D27'].value = tra_filtered_tnp_deriv
+    # nueva_hoja['D28'].value = uro_filtered_tnp_deriv
+    # nueva_hoja['D29'].value = cpl_filtered_tnp_deriv
+    #
+    # #           DERIVADOS 365 DÍAS
+    # nueva_hoja['G20'].value = acv_dias_365_siguiente_deriv
+    # nueva_hoja['G21'].value = cgd_dias_365_siguiente_deriv
+    # nueva_hoja['G22'].value = cmf_dias_365_siguiente_deriv
+    # nueva_hoja['G23'].value = der_dias_365_siguiente_deriv
+    # nueva_hoja['G24'].value = gin_dias_365_siguiente_deriv
+    # nueva_hoja['G25'].value = oft_dias_365_siguiente_deriv
+    # nueva_hoja['G26'].value = orl_dias_365_siguiente_deriv
+    # nueva_hoja['G27'].value = tra_dias_365_siguiente_deriv
+    # nueva_hoja['G28'].value = uro_dias_365_siguiente_deriv
+    # nueva_hoja['G29'].value = cpl_dias_365_siguiente_deriv
 
     # 4. ENCONTRAR columna del mes actual en fila 3
     mes_actual = MESES_ESP[date.today().month]
