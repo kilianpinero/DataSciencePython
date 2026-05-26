@@ -27,6 +27,7 @@ def main():
     C_FECHA_FIN_APLAZ_DERIV = 'Fecha_fin_aplazamiento'
     C_F_180_DIAS = 'F.180 días'
     C_PROC_PRAL = 'Proc_pral'
+    C_F_DERIV = 'F. Deriv.'
 
     print("\n" + "=" * 50)
     print("\t🏥 CÁLCULO DEL REGISTRO DIARO INICIADO 🏥")
@@ -92,23 +93,25 @@ def main():
     this_month = date.today().month
     this_year = date.today().year
 
-    # -------------------------------------------------------------------- TOTALES ----------------------------------------------------------------------------------
+    # -------------------------------------------------------------------- TOTALES SIN FECHA DERIVACION ----------------------------------------------------------------------------------
 
     # =======================  TOTALES - Múltiples filtros:
-    filtro_totales = totales.loc[(totales[C_SITUACION] == 'En espera programable.')
-                                 & (totales[C_TIPO_ESPERA] == 'En espera estructural')
-                                 & (totales[C_HOSP_DERIV] == 'NO DERIVADO')
-                                 & (totales[C_F_PROGRAM].isna())]
+    filtro_totales_sin_fecha = totales.loc[
+        (totales[C_SITUACION].isin(['En espera programable.', 'Derivado.']))
+        & (totales[C_TIPO_ESPERA] == 'En espera estructural')
+        & (totales[C_F_DERIV].isna())
+        & (totales[C_F_PROGRAM].isna())
+        ]
 
-    oft_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'OFT']
-    tra_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'TRA']
-    uro_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'URO']
-    gin_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'GIN']
-    cmf_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'CMF']
-    cgd_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'CGD']
-    orl_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'ORL']
-    acv_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'ACV']
-    der_filtered = filtro_totales.loc[filtro_totales[C_SERVICIO] == 'DER']
+    oft_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'OFT']
+    tra_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'TRA']
+    uro_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'URO']
+    gin_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'GIN']
+    cmf_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'CMF']
+    cgd_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'CGD']
+    orl_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'ORL']
+    acv_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'ACV']
+    der_filtered = filtro_totales_sin_fecha.loc[filtro_totales_sin_fecha[C_SERVICIO] == 'DER']
 
     # =======================  TOTALES - Cálculo 1 - 180 días
     dias_180 = 180 - num_dias_resto_mes
@@ -226,6 +229,7 @@ def main():
     # print(totales_duplicados_list)
 
     print(f"✅ Excel de duplicados de POBLACIÓN DIANA -> creado.")
+
 
     # -------------------------------------------------------------------- DERIVADOS ----------------------------------------------------------------------------------
 
