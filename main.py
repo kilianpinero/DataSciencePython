@@ -12,6 +12,7 @@ from openpyxl.styles import Font, Alignment
 def main():
     # Constantes de nombres de columnas
     C_NHC = 'NHC'
+    C_NHC_DERIV = 'Nhc'
     C_ESPERA_ESTR = 'Espera Estr.'
     C_SERVICIO = 'CodSrv'
     C_SERVICIO_DERIV = 'Servicio'
@@ -25,6 +26,7 @@ def main():
     C_MOTIVO_RECHAZO_DERIV = 'Motivo_rechazo'
     C_FECHA_FIN_APLAZ_DERIV = 'Fecha_fin_aplazamiento'
     C_F_180_DIAS = 'F.180 días'
+    C_PROC_PRAL = 'Proc_pral'
 
     print("\n" + "=" * 50)
     print("\t🏥 CÁLCULO DEL REGISTRO DIARO INICIADO 🏥")
@@ -218,7 +220,7 @@ def main():
         totales.duplicated(subset=[C_NHC, C_SERVICIO], keep=False)
     ].sort_values([C_NHC, C_SERVICIO])
     totales_duplicados_list = totales_duplicados[[C_NHC, C_SERVICIO, C_DESC_PROC]]
-    totales_duplicados_list.to_excel(f'excels_datos/duplicados_{date.today()}.xlsx', index=False)
+    totales_duplicados_list.to_excel(f'excels_datos/duplicados_poblacionDiana_{date.today()}.xlsx', index=False)
     # print(len(totales_duplicados_list))
     # print(totales_duplicados_list.shape)
     # print(totales_duplicados_list)
@@ -254,7 +256,7 @@ def main():
     der_dias_180_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
     cpl_dias_180_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_180).sum()
 
-    # print(f"✅ Cálculo DERIVADOS 180 días -> realizado.")
+    print(f"✅ Cálculo DERIVADOS 180 días -> realizado.")
 
     # DERIVADOS - Cálculo 2 - 365 días
 
@@ -269,7 +271,7 @@ def main():
     der_dias_365_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
     cpl_dias_365_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365).sum()
 
-    # print(f"✅ Cálculo DERIVADOS 365 días -> realizado.")
+    print(f"✅ Cálculo DERIVADOS 365 días -> realizado.")
 
     # DERIVADOS - Cálculo 3 - 365 días Mes siguiente
 
@@ -284,7 +286,7 @@ def main():
     der_dias_365_siguiente_deriv = (der_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
     cpl_dias_365_siguiente_deriv = (cpl_filtered_deriv[C_ESPERA_ESTRUCTURAL_DERIV] >= dias_365_mes_siguiente).sum()
 
-    # print(f"✅ Cálculo DERIVADOS 365 días Mes siguiente -> realizado.")
+    print(f"✅ Cálculo DERIVADOS 365 días Mes siguiente -> realizado.")
 
     # DERIVADOS -TNP's
 
@@ -311,8 +313,21 @@ def main():
     acv_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'ACV').sum()
     der_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'DER').sum()
     cpl_filtered_tnp_deriv = (derivados_filtrado_tnps[C_SERVICIO_DERIV] == 'DER').sum()
-    #
-    # print(f"✅ Cálculo DERIVADOS TNP's -> realizado.")
+
+    print(f"✅ Cálculo DERIVADOS TNP's -> realizado.")
+
+
+    # =======================  DUPLICADOS EN DERIVADOS
+    derivados_duplicados = derivados[
+        derivados.duplicated(subset=[C_NHC_DERIV, C_SERVICIO_DERIV], keep=False)
+    ].sort_values([C_NHC_DERIV, C_SERVICIO_DERIV])
+    derivados_duplicados_list = derivados_duplicados[[C_NHC_DERIV, C_SERVICIO_DERIV, C_PROC_PRAL]]
+    derivados_duplicados_list.to_excel(f'excels_datos/duplicados_derivados_{date.today()}.xlsx', index=False)
+    # print(len(totales_duplicados_list))
+    # print(totales_duplicados_list.shape)
+    # print(totales_duplicados_list)
+
+    print(f"✅ Excel de duplicados de DERIVADOS -> creado.")
 
     # -------------------------------------------------------------------- EDIT_REGISTRO_DIARIO ----------------------------------------------------------------------------------
     # Diccionario meses español capitalizados
